@@ -433,6 +433,36 @@
             font-weight: 800;
             margin-bottom: 16px;
         }
+        .combo-promo-banner {
+            background:
+                linear-gradient(135deg, rgba(232, 106, 23, 0.15), rgba(212, 155, 53, 0.18)),
+                var(--white);
+            border: 1.5px solid rgba(232, 106, 23, 0.36);
+            border-radius: 20px;
+            padding: 12px 15px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(232, 106, 23, 0.08);
+        }
+        .combo-promo-badge {
+            background: linear-gradient(135deg, var(--accent), var(--warm-gold));
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 99px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(232, 106, 23, 0.28);
+        }
+        .combo-promo-text {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--main-text);
+        }
         .section-heading {
             display: flex;
             align-items: center;
@@ -518,6 +548,13 @@
             color: var(--main-text);
             line-height: 1.3;
         }
+        .price-box-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            flex-shrink: 0;
+        }
         .food-price {
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
@@ -527,6 +564,46 @@
             background: rgba(232, 106, 23, 0.12);
             padding: 3px 10px;
             border-radius: 10px;
+        }
+        .old-price-strike {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--desc-text);
+            padding: 1px 7px;
+            border-radius: 8px;
+            background: rgba(212, 155, 53, 0.12);
+            border: 1px dashed rgba(232, 106, 23, 0.35);
+            overflow: hidden;
+        }
+        .old-price-strike .strike-val {
+            position: relative;
+            display: inline-block;
+            color: var(--desc-text);
+        }
+        .old-price-strike .strike-val::after {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            top: 52%;
+            height: 2px;
+            background: linear-gradient(90deg, #e53935, var(--accent));
+            transform: rotate(-11deg);
+            border-radius: 99px;
+            box-shadow: 0 1px 2px rgba(229, 57, 53, 0.35);
+        }
+        .combo-off-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+            background: rgba(232, 106, 23, 0.14);
+            padding: 1px 5px;
+            border-radius: 6px;
         }
         .food-desc {
             font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
@@ -605,6 +682,15 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+        }
+        .offer-title-hero {
+            font-family: 'Outfit', 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.48rem;
+            color: var(--main-text);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            display: block;
         }
 
         /* التحكم في عدد القطع / الكمية داخل الكارت */
@@ -800,17 +886,23 @@
             margin-bottom: 10px;
             font-weight: 600;
         }
+        .footer-phones-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
         .footer-wa-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: var(--accent);
             color: #ffffff !important;
-            padding: 7px 16px;
+            padding: 7px 14px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 800;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
         }
         .footer-rights {
             font-size: 0.8rem;
@@ -823,11 +915,11 @@
             color: var(--desc-text);
             font-weight: 700;
         }
-        .dev-credit a {
+        .dev-credit span {
             color: var(--accent);
-            text-decoration: none;
             display: block;
             margin-top: 3px;
+            font-weight: 800;
         }
 
         /* مودال السلة */
@@ -929,33 +1021,87 @@
             margin-right: 4px;
         }
 
-        .order-type-container {
+        .total-summary-card {
+            margin: 16px 0;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(232, 106, 23, 0.11), rgba(212, 155, 53, 0.08));
+            border: 1px solid rgba(232, 106, 23, 0.24);
+            border-radius: 18px;
+        }
+        .total-summary-top {
             display: flex;
-            background: var(--bg);
-            padding: 5px;
-            border-radius: 15px;
-            margin: 14px 0;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .delivery-fee-note {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(232, 106, 23, 0.28);
+            display: flex;
+            align-items: center;
             gap: 6px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            color: var(--desc-text);
+        }
+        .delivery-fee-note strong {
+            color: var(--accent-dark);
+            font-weight: 800;
+        }
+
+        /* --- تصميم كريتيف ومميز لأزرار صالة • تيك اواي • دليفري --- */
+        .order-type-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background:
+                linear-gradient(145deg, rgba(232, 106, 23, 0.09), rgba(212, 155, 53, 0.08)),
+                var(--bg);
+            padding: 7px;
+            border-radius: 22px;
+            margin: 14px 0;
+            gap: 8px;
+            border: 1.5px solid rgba(232, 106, 23, 0.2);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
         }
         .order-type-btn {
-            flex: 1;
-            border: none;
-            background: transparent;
-            padding: 10px;
-            border-radius: 11px;
+            position: relative;
+            border: 1.5px solid rgba(232, 106, 23, 0.12);
+            background: var(--white);
+            padding: 11px 6px;
+            border-radius: 16px;
             font-weight: 800;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: var(--main-text);
+            box-shadow: 0 4px 10px rgba(22, 24, 23, 0.04);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .order-type-btn .type-icon-ring {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: rgba(232, 106, 23, 0.11);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            color: var(--desc-text);
+            font-size: 1.15rem;
+            transition: all 0.25s ease;
         }
         .order-type-btn.active {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--warm-gold) 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(232, 106, 23, 0.25);
+            border-color: rgba(255, 255, 255, 0.38);
+            box-shadow: 0 8px 18px rgba(232, 106, 23, 0.34);
+            transform: translateY(-2px) scale(1.02);
+        }
+        .order-type-btn.active .type-icon-ring {
+            background: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
         }
 
         .user-fields input {
@@ -1263,13 +1409,16 @@
         <div class="footer-card-box">
             <div class="footer-title menu-font">SoMo Sushi Orders</div>
             <p class="footer-sub">اطلب أونلاين واستمتع بألذ السوشي، الكومبوهات والإضافات</p>
-            <a href="https://wa.me/201080403796" target="_blank" class="footer-wa-btn">💬 تواصل واتساب: 01080403796</a>
+            <div class="footer-phones-wrap">
+                <a href="https://wa.me/201080403796" target="_blank" class="footer-wa-btn">💬 01080403796</a>
+                <a href="https://wa.me/201221007577" target="_blank" class="footer-wa-btn">💬 01221007577</a>
+            </div>
         </div>
 
         <p class="footer-rights">جميع الحقوق محفوظة لـ SoMo Sushi 2026 ©</p>
         <div class="dev-credit">
             Designed by eng / Anas Gaber shehata
-            <a href="tel:01003800314">📞 01003800314</a>
+            <span>تيم Web tic</span>
         </div>
     </footer>
 
@@ -1283,17 +1432,29 @@
 
             <div id="cartItemsList"></div>
 
-            <div style="margin: 16px 0; padding: 14px 16px; background: rgba(232, 106, 23, 0.1); border: 1px solid rgba(232, 106, 23, 0.2); border-radius: 16px; display: flex; justify-content: space-between; align-items: center;">
-                <b>الإجمالي النهائي</b>
-                <b id="totalAmount" class="menu-font" style="color: var(--accent); font-size: 1.15rem;">0 EGP</b>
+            <div class="total-summary-card">
+                <div class="total-summary-top">
+                    <b>الإجمالي النهائي</b>
+                    <b id="totalAmount" class="menu-font" style="color: var(--accent); font-size: 1.15rem;">0 EGP</b>
+                </div>
+                <div class="delivery-fee-note">
+                    <span>ℹ️</span>
+                    <span><strong>ملحوظة:</strong> السعر النهائي غير شامل خدمة التوصيل</span>
+                </div>
             </div>
 
             <div class="order-type-container">
-                <button type="button" class="order-type-btn active" id="deliveryBtn" onclick="setOrderType('delivery')">
-                    🛵 دليفري
+                <button type="button" class="order-type-btn" id="dineinBtn" onclick="setOrderType('dinein')">
+                    <span class="type-icon-ring">🍽️</span>
+                    <span>صالة</span>
                 </button>
                 <button type="button" class="order-type-btn" id="takeawayBtn" onclick="setOrderType('takeaway')">
-                    🛍️ تيك اواي
+                    <span class="type-icon-ring">🛍️</span>
+                    <span>تيك اواي</span>
+                </button>
+                <button type="button" class="order-type-btn active" id="deliveryBtn" onclick="setOrderType('delivery')">
+                    <span class="type-icon-ring">🛵</span>
+                    <span>دليفري</span>
                 </button>
             </div>
 
@@ -1375,10 +1536,11 @@
         const WHATSAPP_NUMBER = '201080403796';
         const IMAGES_PATH = "./images/";
         const OFFERS_CATEGORY = "Offers🔥";
+        const COMBO_DISCOUNT_RATE = 0.35;
 
         const FIREBASE_DB_URL = 'https://somo-sushi-admin-21a5b-default-rtdb.firebaseio.com';
         const DEFAULT_ADMIN_PASS = '1234';
-        const MENU_CACHE_KEY = 'somo_sushi_menu_cache_v2';
+        const MENU_CACHE_KEY = 'somo_sushi_menu_cache_v3';
 
         let menuData = [];
         let cart = [];
@@ -1397,6 +1559,40 @@
         function isOffersCategoryName(catName) {
             const clean = String(catName || '').trim().toLowerCase();
             return clean === 'offers🔥' || clean === 'offers';
+        }
+
+        function isComboCategoryName(catName) {
+            const clean = String(catName || '').trim().toLowerCase();
+            return clean === 'combo' || clean === 'combos' || clean.includes('كومبو');
+        }
+
+        // حساب السعر قبل خصم 35% لأقرب عدد صحيح بدون كسور أو قروش
+        function getOriginalPriceBeforeComboDiscount(currentPrice) {
+            const numericPrice = parseFloat(currentPrice) || 0;
+            if (numericPrice <= 0) return 0;
+            return Math.floor(numericPrice / (1 - COMBO_DISCOUNT_RATE));
+        }
+
+        function buildPriceBlockHtml(item, qty = 1) {
+            const totalNow = item.unitPrice * qty;
+            if (!isComboCategoryName(item.category)) {
+                return `
+                <div class="price-box-col">
+                    <span class="food-price" id="price-display-${item.id}">${totalNow} EGP</span>
+                </div>`;
+            }
+
+            const originalUnit = getOriginalPriceBeforeComboDiscount(item.unitPrice);
+            const totalBeforeDiscount = originalUnit * qty;
+
+            return `
+            <div class="price-box-col">
+                <span class="food-price" id="price-display-${item.id}">${totalNow} EGP</span>
+                <span class="old-price-strike" id="old-price-display-${item.id}">
+                    <span class="strike-val">${totalBeforeDiscount} EGP</span>
+                    <span class="combo-off-tag">-35%</span>
+                </span>
+            </div>`;
         }
 
         function normalizeItemKey(str) {
@@ -1946,7 +2142,7 @@
                     <div>
                         <div class="food-header-row">
                             <span class="food-name">${item.name}</span>
-                            <span class="food-price" id="price-display-${item.id}">${item.unitPrice} EGP</span>
+                            ${buildPriceBlockHtml(item, 1)}
                         </div>
                         ${item.desc ? `<p class="food-desc">${item.desc}</p>` : ''}
                         ${pieceTag}
@@ -1970,7 +2166,7 @@
             <div class="offer-card ${available ? '' : 'unavailable'}" data-id="${item.id}" data-qty="1">
                 <div class="offer-top-ribbon">
                     <span class="offer-tag-pill">Offers🔥 عرض خاص</span>
-                    <span class="food-price" id="price-display-${item.id}">${item.unitPrice} EGP</span>
+                    ${buildPriceBlockHtml(item, 1)}
                 </div>
 
                 <div class="offer-showcase-box">
@@ -1978,7 +2174,7 @@
                 </div>
 
                 <div class="offer-body">
-                    <span class="food-name" style="font-size:1.08rem;">${item.name}</span>
+                    <span class="offer-title-hero">${item.name}</span>
                     ${item.desc ? `<p class="food-desc" style="margin:2px 0 6px 0;">${item.desc}</p>` : ''}
                     ${pieceTag}
 
@@ -2000,6 +2196,14 @@
                 ? `<div class="store-closed-banner">المطعم متوقف مؤقتاً عن استقبال الطلبات الآن 🍣</div>`
                 : '';
 
+            const comboBannerHtml = isComboCategoryName(title)
+                ? `
+                <div class="combo-promo-banner">
+                    <span class="combo-promo-text">🔥 خصم 35% ساري على جميع أصناف الكومبو</span>
+                    <span class="combo-promo-badge">35% OFF</span>
+                </div>`
+                : '';
+
             if (!items.length) {
                 const emptyText = isOffersCategoryName(title)
                     ? 'لا توجد عروض متاحة في قسم Offers🔥 حالياً 🍣'
@@ -2011,6 +2215,7 @@
                         <h2>${title}</h2>
                         <span class="section-count menu-font">0 items</span>
                     </div>
+                    ${comboBannerHtml}
                     <div style="text-align:center; padding:36px 15px; color:var(--desc-text); font-weight:700;">
                         ${emptyText}
                     </div>`;
@@ -2023,6 +2228,7 @@
                     <h2>${title}</h2>
                     <span class="section-count menu-font">${items.length} items</span>
                 </div>
+                ${comboBannerHtml}
             `;
 
             const cardsHtml = items.map(item => {
@@ -2042,6 +2248,25 @@
             document.getElementById('menuList').innerHTML = headerHtml + cardsHtml;
         }
 
+        function syncCardPriceDisplays(item, qty) {
+            const newTotalPrice = item.unitPrice * qty;
+            const priceEl = document.getElementById(`price-display-${item.id}`);
+            if (priceEl) {
+                priceEl.innerText = `${newTotalPrice} EGP`;
+            }
+
+            if (isComboCategoryName(item.category)) {
+                const oldPriceEl = document.getElementById(`old-price-display-${item.id}`);
+                if (oldPriceEl) {
+                    const oldTotal = getOriginalPriceBeforeComboDiscount(item.unitPrice) * qty;
+                    oldPriceEl.innerHTML = `
+                        <span class="strike-val">${oldTotal} EGP</span>
+                        <span class="combo-off-tag">-35%</span>
+                    `;
+                }
+            }
+        }
+
         function changeCardQty(itemId, delta) {
             const item = menuData.find(i => i.id === itemId);
             if (!item) return;
@@ -2056,8 +2281,7 @@
             card.dataset.qty = newQty;
             document.getElementById(`qty-display-${itemId}`).innerText = newQty;
 
-            const newTotalPrice = item.unitPrice * newQty;
-            document.getElementById(`price-display-${itemId}`).innerText = `${newTotalPrice} EGP`;
+            syncCardPriceDisplays(item, newQty);
 
             if (item.basePieces) {
                 document.getElementById(`pieces-label-${itemId}`).innerText = `(${item.basePieces * newQty} pcs)`;
@@ -2088,7 +2312,7 @@
 
             card.dataset.qty = 1;
             document.getElementById(`qty-display-${itemId}`).innerText = '1';
-            document.getElementById(`price-display-${itemId}`).innerText = `${item.unitPrice} EGP`;
+            syncCardPriceDisplays(item, 1);
             if (item.basePieces) {
                 document.getElementById(`pieces-label-${itemId}`).innerText = `(${item.basePieces} pcs)`;
             }
@@ -2184,19 +2408,21 @@
 
         function setOrderType(type) {
             selectedOrderType = type;
-            const deliveryBtn = document.getElementById('deliveryBtn');
+            const dineinBtn = document.getElementById('dineinBtn');
             const takeawayBtn = document.getElementById('takeawayBtn');
+            const deliveryBtn = document.getElementById('deliveryBtn');
             const addrInput = document.getElementById('uAddr');
 
-            if (type === 'delivery') {
-                deliveryBtn.classList.add('active');
-                takeawayBtn.classList.remove('active');
-                addrInput.style.display = 'block';
-            } else {
-                takeawayBtn.classList.add('active');
-                deliveryBtn.classList.remove('active');
-                addrInput.style.display = 'none';
-            }
+            dineinBtn.classList.toggle('active', type === 'dinein');
+            takeawayBtn.classList.toggle('active', type === 'takeaway');
+            deliveryBtn.classList.toggle('active', type === 'delivery');
+            addrInput.style.display = type === 'delivery' ? 'block' : 'none';
+        }
+
+        function getOrderTypeLabel(type) {
+            if (type === 'dinein') return 'صالة 🍽️';
+            if (type === 'takeaway') return 'تيك اواي 🛍️';
+            return 'دليفري 🛵';
         }
 
         async function sendToWA() {
@@ -2217,7 +2443,7 @@
                 return alert("يرجى إدخال عنوان التوصيل بالتفصيل");
             }
 
-            const typeLabel = selectedOrderType === 'delivery' ? 'دليفري 🛵' : 'تيك اواي 🛍️';
+            const typeLabel = getOrderTypeLabel(selectedOrderType);
             const now = new Date();
             const dateTimeText = now.toLocaleString('ar-EG');
 
@@ -2266,7 +2492,8 @@
                 return `${index + 1}. *${i.name}* × ${i.qty}${piecesTxt}\n   └ القسم: ${i.category} | السعر: *${itemTotal} EGP*`;
             }).join('\n') + `\n`;
             msg += `-------------------------\n\n`;
-            msg += `💰 *الإجمالي النهائي:* *${currentTotal} EGP*`;
+            msg += `💰 *الإجمالي النهائي:* *${currentTotal} EGP*\n`;
+            msg += `ℹ️ _(ملحوظة: السعر النهائي غير شامل خدمة التوصيل)_`;
 
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
         }
